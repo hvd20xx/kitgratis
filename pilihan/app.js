@@ -3,13 +3,14 @@
 
   const { escapeHtml, getQueryParam, initFeedbackForm } = window.KitGratis;
 
-  const TAG_LABELS = {
-    natal: 'Natal & Kado',
-    liburan: 'Liburan',
-    ramadan: 'Ramadan',
-    harian: 'Harian',
-    wfh: 'WFH',
-    sultan: 'High-End',
+  const MOMENT_NAMES = {
+    all: 'Semua Momen',
+    natal: 'Kado & Natal',
+    liburan: 'Liburan & Travel',
+    ramadan: 'Dapur & Hari Raya',
+    harian: 'Kos & Harian',
+    wfh: 'WFH & Tech',
+    sultan: 'Upgrade',
   };
 
   const PAGE_SIZE = 24;
@@ -28,10 +29,13 @@
   const loadMoreWrap = document.getElementById('load-more-wrap');
   const loadMoreBtn = document.getElementById('load-more-btn');
   const momentTabs = document.getElementById('moment-tabs');
+  const budgetChips = document.getElementById('budget-chips');
   const searchInput = document.getElementById('search-input');
-  const budgetSelect = document.getElementById('budget-select');
   const sortSelect = document.getElementById('sort-select');
   const mallCheck = document.getElementById('mall-only');
+  const spotlightSection = document.getElementById('spotlight-section');
+  const spotlightGrid = document.getElementById('spotlight-grid');
+  const spotlightLabel = document.getElementById('spotlight-label');
 
   function updateTabCounts() {
     if (!momentTabs) return;
@@ -44,6 +48,64 @@
     });
   }
 
+  function getTierForItem(item, moment) {
+    const tiers = item.tiers || {};
+    if (moment !== 'all') return tiers[moment] || '';
+    return tiers.natal || tiers.liburan || tiers.ramadan || tiers.wfh || tiers.harian || '';
+  }
+
+  function renderSpotlight() {
+    if (!spotlightSection || !spotlightGrid) return;
+    if (searchQuery.trim() || budgetMode !== 'all') {
+      spotlightSection.hidden = true;
+      return;
+    }
+
+    const pool = activeMoment === 'all'
+      ? allItems
+      : allItems.filter((x) => (x.tags || []).includes(activeMoment));
+
+    const wantedTiers = ['Pilihan Utama', 'Paling Hemat', 'Versi Upgrade'];
+    const picks = [];
+    const pickedIds = new Set();
+
+    for (const wanted of wantedTiers) {
+      const found = pool.find((x) => {
+        if (pickedIds.has(x.id)) return false;
+        if (activeMoment === 'all') {
+          return Object.values(x.tiers || {}).includes(wanted);
+        }
+        return (x.tiers || {})[activeMoment] === wanted;
+      });
+      if (found) {
+        pickedIds.add(found.id);
+        picks.push({ item: found, badge: wanted });
+      }
+    }
+
+    if (picks.length === 0) {
+      spotlightSection.hidden = true;
+      return;
+    }
+
+    spotlightSection.hidden = false;
+    spotlightLabel.textContent = MOMENT_NAMES[activeMoment] || 'Pilihan Editor';
+    spotlightGrid.innerHTML = picks
+      .map(
+        ({ item, badge }) => `
+        <a class="spotlight-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+          <img class="spotlight-thumb" src="${escapeHtml(item.img)}" alt="${escapeHtml(item.t)}" loading="lazy" />
+          <div style="min-width:0;flex:1">
+            <span class="tier-pill">${escapeHtml(badge)}</span>
+            <div style="font-weight:700;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${escapeHtml(item.t)}</div>
+            <div class="small muted" style="font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(item.note || '')}</div>
+            <div style="font-weight:800;font-size:13.5px;color:var(--accent);margin-top:4px">${escapeHtml(item.pf)} · ★ ${item.r}</div>
+          </div>
+        </a>`
+      )
+      .join('');
+  }
+
   function applyFilters() {
     const q = searchQuery.trim().toLowerCase();
 
@@ -54,12 +116,12 @@
       if (mallOnly && !item.m) {
         return false;
       }
-      if (budgetMode === 'under150' && item.p >= 150000) return false;
-      if (budgetMode === '150to500' && (item.p < 150000 || item.p > 500000)) return false;
+      if (budgetMode === 'under200' && item.p >= 200000) return false;
+      if (budgetMode === '200to500' && (item.p < 200000 || item.p > 500000)) return false;
       if (budgetMode === 'over500' && item.p <= 500000) return false;
 
       if (q) {
-        const hay = `${item.t} ${item.n} ${(item.tags || []).join(' ')}`.toLowerCase();
+        const hay = `${item.t} ${item.note || ''} ${item.n} ${(item.tags || []).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -74,6 +136,7 @@
     }
 
     visibleCount = PAGE_SIZE;
+    renderSpotlight();
     renderGrid();
   }
 
@@ -82,37 +145,34 @@
 
     if (filteredItems.length === 0) {
       gridEl.innerHTML =
-        '<div class="card" style="grid-column:1/-1;text-align:center"><p class="muted">Belum ada barang yang cocok dengan filter ini. Coba ubah kata kunci atau filter budget.</p></div>';
-      countEl.textContent = '0 barang ditemukan';
+        '<div class="card" style="grid-column:1/-1;text-align:center"><p class="muted">Belum ada barang yang cocok dengan filter ini. Coba ganti kata kunci atau budget.</p></div>';
+      countEl.textContent = '0 barang';
       loadMoreWrap.hidden = true;
       return;
     }
 
     const slice = filteredItems.slice(0, visibleCount);
-    countEl.textContent = `Menampilkan ${slice.length} dari ${filteredItems.length} barang pilihan`;
+    countEl.textContent = `${slice.length} dari ${filteredItems.length} barang`;
 
     gridEl.innerHTML = slice
       .map((item) => {
-        const tagHtml = (item.tags || [])
-          .slice(0, 2)
-          .map((t) => `<span class="tag-mini">${escapeHtml(TAG_LABELS[t] || t)}</span>`)
-          .join('');
+        const tier = getTierForItem(item, activeMoment);
+        const cornerBadge = tier || (item.m ? 'Mall' : '');
         return `
           <article class="product-card">
             <div class="product-thumb">
               <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.t)}" loading="lazy" />
-              ${item.m ? '<span class="badge-mall">MALL</span>' : ''}
+              ${cornerBadge ? `<span class="badge-mall">${escapeHtml(cornerBadge)}</span>` : ''}
             </div>
             <div class="product-body">
               <div class="product-title">${escapeHtml(item.t)}</div>
-              <div class="product-meta">
-                <span>★ ${item.r}</span>
-                <span>Terjual ${escapeHtml(item.s || '-')}</span>
+              <div class="product-note">${escapeHtml(item.note || '')}</div>
+              <div class="product-foot">
+                <span class="product-price">${escapeHtml(item.pf)}</span>
+                <span class="product-rating">★ ${item.r}</span>
               </div>
-              <div class="product-price">${escapeHtml(item.pf)}</div>
-              <div class="product-tags">${tagHtml}</div>
-              <a class="btn btn-primary" style="margin-top:auto;padding:8px 10px;font-size:12.5px" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-                Cek di Shopee →
+              <a class="btn btn-ghost-accent" style="margin-top:auto;padding:8px 10px;font-size:12.5px" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                Cek di Shopee ↗
               </a>
             </div>
           </article>
@@ -124,10 +184,16 @@
   }
 
   function syncActiveTabUI() {
-    if (!momentTabs) return;
-    momentTabs.querySelectorAll('.chip').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-moment') === activeMoment);
-    });
+    if (momentTabs) {
+      momentTabs.querySelectorAll('.chip').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-moment') === activeMoment);
+      });
+    }
+    if (budgetChips) {
+      budgetChips.querySelectorAll('.chip').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-budget') === budgetMode);
+      });
+    }
   }
 
   async function init() {
@@ -144,16 +210,19 @@
       });
     }
 
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
+    if (budgetChips) {
+      budgetChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-budget]');
+        if (!btn) return;
+        budgetMode = btn.getAttribute('data-budget') || 'all';
+        syncActiveTabUI();
         applyFilters();
       });
     }
 
-    if (budgetSelect) {
-      budgetSelect.addEventListener('change', (e) => {
-        budgetMode = e.target.value;
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
         applyFilters();
       });
     }
@@ -186,7 +255,7 @@
       updateTabCounts();
       applyFilters();
     } catch (err) {
-      countEl.textContent = 'Gagal memuat katalog';
+      countEl.textContent = 'Gagal memuat kurasi';
       gridEl.innerHTML =
         '<div class="card" style="grid-column:1/-1"><p class="muted">Katalog gagal dimuat. Coba refresh halaman.</p></div>';
     }

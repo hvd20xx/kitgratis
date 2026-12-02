@@ -87,16 +87,16 @@
     overlay.innerHTML = `
       <div class="frontdoor-card" role="dialog" aria-modal="true" aria-labelledby="fd-title">
         <div class="fd-top">
-          <span class="kicker" style="margin:0">Gratis · 0 Login · 1x Akses</span>
+          <span class="kicker" style="margin:0">1 Tool Interaktif + 2 File Siap Download</span>
           ${src ? `<span class="small muted">via @${escapeHtml(src)}</span>` : ''}
         </div>
         <h2 id="fd-title" style="margin:10px 0 6px">${escapeHtml(options.title || 'Buka Akses Web & File Gratis')}</h2>
-        <p class="small muted" style="margin:0 0 12px">${escapeHtml(options.desc || 'Preview halaman ada di belakang. Cukup buka halaman sponsor Shopee 1x (~4 detik) untuk membuka semua tools & file download sekaligus.')}</p>
+        <p class="small muted" style="margin:0 0 12px">${escapeHtml(options.desc || 'Cukup klik 1x halaman sponsor Shopee (~4 detik) untuk membuka seluruh tool & file download gratis tanpa daftar email.')}</p>
         ${bulletsHtml ? `<ul class="fd-bullets">${bulletsHtml}</ul>` : ''}
 
         <div class="sponsor-preview">
           <div style="min-width:0;flex:1">
-            <div class="small muted" style="font-size:11.5px;font-weight:700">SPONSOR SHOPEE HARI INI</div>
+            <div class="small muted" style="font-size:11px;font-weight:700;letter-spacing:0.03em">SPONSOR SHOPEE HARI INI</div>
             <div style="font-weight:700;font-size:13.5px;margin-top:2px" id="fd-sponsor-title">
               ${currentSponsor ? escapeHtml(currentSponsor.t) : 'Produk Pilihan Shopee Mall'}
             </div>
@@ -108,7 +108,7 @@
         </div>
 
         <button type="button" class="btn btn-primary btn-full" id="fd-unlock-btn">
-          Buka Akses Web via Shopee →
+          Buka Akses Gratis via Shopee ↗
         </button>
 
         <div class="fd-progress-wrap" id="fd-progress-wrap" hidden>

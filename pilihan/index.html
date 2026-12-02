@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pilihan Barang Sesuai Momen — Natal, Liburan, Ramadan &amp; Harian</title>
-  <meta name="description" content="Kurasi barang terlaris &amp; rating tinggi sesuai momen: Edisi Natal &amp; Kado, Liburan &amp; Travel, Ramadan &amp; Hari Raya, Harian Kos, dan WFH." />
+  <title>Pilihan Momen — Kurasi Barang Sesuai Kebutuhan</title>
+  <meta name="description" content="Kurasi barang rating tinggi sesuai momen: Kado Natal, Liburan &amp; Travel, Dapur &amp; Hari Raya, Harian Kos, dan WFH." />
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -22,81 +22,83 @@
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <span class="kicker">Kurasi Kebutuhan · Update Berkala</span>
-      <h1>Pilih Barang Sesuai Momen &amp; Kebutuhanmu</h1>
+    <section class="hero" style="padding-bottom:10px">
+      <span class="kicker">Kurasi Pilihan · Rating 4.7+</span>
+      <h1>Cari Barang <span class="serif-accent">Sesuai Momen</span>, Gak Perlu Scroll Lama</h1>
       <p class="lead">
-        Biar gak pusing scroll berjam-jam, semua barang di sini sudah disaring berdasarkan rating tinggi, toko terpercaya, dan dibagi per momen — dari <strong>Edisi Natal</strong>, <strong>Liburan</strong>, <strong>Ramadan &amp; Hari Raya</strong>, sampai keperluan harian.
+        Setiap item dipilih biar relevan dengan kebutuhannya — lengkap dengan catatan singkat kenapa barangnya layak dilirik.
       </p>
     </section>
 
-    <section class="section">
-      <div class="card" style="display:flex;flex-direction:column;gap:14px">
-        <div>
-          <div class="small muted" style="font-weight:700;margin-bottom:8px">1. Pilih Edisi / Momen</div>
-          <div class="chip-row" id="moment-tabs">
-            <button type="button" class="chip active" data-moment="all">Semua</button>
-            <button type="button" class="chip" data-moment="natal">🎄 Kado &amp; Natal</button>
-            <button type="button" class="chip" data-moment="liburan">✈️ Liburan &amp; Travel</button>
-            <button type="button" class="chip" data-moment="ramadan">🌙 Dapur &amp; Hari Raya</button>
-            <button type="button" class="chip" data-moment="harian">🏠 Harian &amp; Kos</button>
-            <button type="button" class="chip" data-moment="wfh">💻 WFH &amp; Tech</button>
-            <button type="button" class="chip" data-moment="sultan">✨ High-End</button>
-          </div>
+    <!-- 2-Click Finder Bar -->
+    <section class="section" style="padding-top:4px;padding-bottom:14px">
+      <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:11px">
+        <div class="chip-scroll mobile-row" id="moment-tabs">
+          <button type="button" class="chip active" data-moment="all">Semua</button>
+          <button type="button" class="chip" data-moment="natal">🎄 Kado &amp; Natal</button>
+          <button type="button" class="chip" data-moment="liburan">✈️ Liburan</button>
+          <button type="button" class="chip" data-moment="ramadan">🌙 Dapur &amp; Raya</button>
+          <button type="button" class="chip" data-moment="harian">🏠 Kos &amp; Harian</button>
+          <button type="button" class="chip" data-moment="wfh">💻 WFH &amp; Tech</button>
+          <button type="button" class="chip" data-moment="sultan">✨ Upgrade</button>
         </div>
 
-        <div class="grid-3">
-          <div class="field">
-            <label for="search-input">Cari Nama Barang</label>
-            <input id="search-input" class="input" type="search" placeholder="Misal: air fryer, parfum, powerbank, kado..." />
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+          <div class="chip-scroll mobile-row" id="budget-chips">
+            <button type="button" class="chip active" data-budget="all">Semua Harga</button>
+            <button type="button" class="chip" data-budget="under200">&lt; Rp200rb</button>
+            <button type="button" class="chip" data-budget="200to500">Rp200rb–500rb</button>
+            <button type="button" class="chip" data-budget="over500">&gt; Rp500rb</button>
           </div>
-          <div class="field">
-            <label for="budget-select">Filter Budget</label>
-            <select id="budget-select" class="select">
-              <option value="all">Semua Harga</option>
-              <option value="under150">Di bawah Rp150.000</option>
-              <option value="150to500">Rp150.000 – Rp500.000</option>
-              <option value="over500">Di atas Rp500.000</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="sort-select">Urutkan</label>
-            <select id="sort-select" class="select">
-              <option value="worth">Paling Worth It</option>
-              <option value="rating">Rating Tertinggi</option>
-              <option value="cheap">Harga Termurah</option>
-              <option value="expensive">Harga Tertinggi</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
-          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer">
+          <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer">
             <input type="checkbox" id="mall-only" style="accent-color:var(--accent);width:16px;height:16px" />
-            Tampilkan Shopee Mall Saja
+            Shopee Mall Saja
           </label>
-          <span class="small muted" id="result-count">Memuat katalog...</span>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="search-input" class="input" type="search" placeholder="Cari barang: parfum, powerbank, panci, keyboard..." style="flex:1" />
+          <select id="sort-select" class="select" style="width:auto;min-width:138px">
+            <option value="worth">Paling Rekomendasi</option>
+            <option value="rating">Rating Tertinggi</option>
+            <option value="cheap">Termurah</option>
+            <option value="expensive">Termahal</option>
+          </select>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:4px">
+    <!-- Strategist Spotlight -->
+    <section class="section" id="spotlight-section" style="padding-top:0;padding-bottom:14px" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+        <h2 style="margin:0">Sorotan Pilihan</h2>
+        <span class="small muted" id="spotlight-label">3 opsi cepat biar gak bingung</span>
+      </div>
+      <div class="spotlight-grid" id="spotlight-grid"></div>
+    </section>
+
+    <!-- ShopMy + Benable Grid -->
+    <section class="section" style="padding-top:0">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+        <h2 style="margin:0">Semua Barang Terpilih</h2>
+        <span class="small muted" id="result-count">Memuat kurasi...</span>
+      </div>
       <div class="grid-cards" id="product-grid"></div>
-      <div style="text-align:center;margin-top:18px" id="load-more-wrap" hidden>
-        <button type="button" class="btn btn-outline" id="load-more-btn">Tampilkan Lebih Banyak</button>
+      <div style="text-align:center;margin-top:16px" id="load-more-wrap" hidden>
+        <button type="button" class="btn btn-outline" id="load-more-btn">Lihat Lebih Banyak</button>
       </div>
     </section>
 
     <section class="section">
       <div class="card">
-        <h2>Ada Saran Kategori atau Barang untuk Dimasukin?</h2>
-        <p class="muted small" style="margin-bottom:12px">
-          Web ini masih terus ditambahin isinya! Kasih tahu edisi/kategori apa lagi yang menurut kamu paling kepake (misal: Kado Tukar Kado Kantor, Perlengkapan Bayi, atau Menu Sahur Praktis).
+        <h2>Ada Saran Edisi atau Barang Lain?</h2>
+        <p class="muted small" style="margin-bottom:10px">
+          Web ini terus ditambahin isinya! Kasih tahu edisi atau barang apa lagi yang paling kepake buat kamu.
         </p>
         <form id="feedback-form">
           <div class="field">
             <label for="fb-text">Saran Kamu</label>
-            <textarea id="fb-text" class="textarea" placeholder="Tulis kategori atau barang yang kamu cari..."></textarea>
+            <textarea id="fb-text" class="textarea" placeholder="Misal: tambahin kado tukar kado di bawah 150rb, atau perlengkapan mudik..."></textarea>
           </div>
           <div style="margin-top:10px">
             <button type="submit" class="btn btn-primary">Kirim Saran</button>

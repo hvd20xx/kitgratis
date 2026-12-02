@@ -25,16 +25,16 @@
     <div id="frontdoor-overlay" class="frontdoor-overlay" hidden></div>
 
     <div id="workspace-shell" class="workspace-shell is-locked">
-      <section class="hero">
+      <section class="hero" style="padding-bottom:10px">
         <span class="kicker">Konten AI &amp; Trading · Gratis</span>
-        <h1>Generator Prompt Video AI + Risk Calculator Trading</h1>
+        <h1>Generator <span class="serif-accent">Prompt AI</span> &amp; Risk Calculator</h1>
         <p class="lead">
-          Pakai generator prompt &amp; kalkulator risk management langsung di sini, lalu ambil paket 50 Prompt Video AI + Template Jurnal Trading CSV gratis.
+          Rakit prompt video AI (Kling / Veo / Flow) atau hitung Position Size &amp; Risk:Reward trading dalam hitungan detik, plus ambil 50 prompt pack &amp; jurnal CSV.
         </p>
       </section>
 
       <section class="section">
-        <div class="chip-row" id="tool-tabs" style="margin-bottom:12px">
+        <div class="chip-scroll mobile-row" id="tool-tabs" style="margin-bottom:12px">
           <button type="button" class="chip active" data-tab="ai">🎬 Generator Prompt Video AI</button>
           <button type="button" class="chip" data-tab="trading">📈 Kalkulator Position Size &amp; R:R</button>
         </div>
@@ -70,12 +70,12 @@
             </div>
           </div>
 
-          <div class="field" style="margin-top:12px">
+          <div class="field" style="margin-top:10px">
             <label for="ai-subject">Subjek / Produk / Adegan Utama</label>
             <input id="ai-subject" class="input" type="text" value="matte black insulated coffee tumbler on wooden desk with morning steam" />
           </div>
 
-          <div style="margin-top:14px">
+          <div style="margin-top:12px">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
               <span class="small" style="font-weight:700">Hasil Prompt Siap Pakai</span>
               <button type="button" class="chip" id="copy-prompt-btn">Salin Prompt</button>
@@ -118,21 +118,41 @@
 
       <section class="section">
         <div class="card">
-          <h2>File Paket Kreator AI &amp; Trading (Siap Download)</h2>
-          <div class="download-list">
-            <div class="download-item">
-              <div>
-                <div style="font-weight:700;font-size:14px">50_Prompt_Video_AI_UGC_Faceless.txt</div>
-                <div class="small muted" style="margin-top:4px">50 prompt siap pakai untuk Kling, Veo, Hailuo &amp; Flow (ASMR produk, unboxing, B-Roll, dan faceless hook).</div>
+          <h2>Paket File Kreator AI &amp; Trading (Preview Isi)</h2>
+          <p class="small muted" style="margin-bottom:8px">Langsung download paket 50 prompt + template jurnal trading CSV di bawah.</p>
+          <div class="file-mockup-grid">
+            <div class="file-mockup-card">
+              <div class="file-preview-window" style="background:#18181b;color:#e4e4e7">
+                <div class="mock-dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+                <div style="font-family:monospace;font-size:11px;line-height:1.45">
+                  01. Close-up macro ASMR peeling matte film...<br/>
+                  16. Handheld 3s UGC hook kitchen counter...<br/>
+                  39. Moody faceless Indonesian corridor...
+                </div>
               </div>
-              <a class="btn btn-success" href="../downloads/50_Prompt_Video_AI_UGC_Faceless.txt" download="50_Prompt_Video_AI_UGC_Faceless.txt" target="_blank" rel="noopener">Download 50 Prompt →</a>
+              <div class="file-mockup-body">
+                <div>
+                  <h3 style="margin-bottom:3px">50_Prompt_Video_AI_UGC_Faceless.txt</h3>
+                  <div class="small muted">50 prompt terstruktur untuk Kling, Veo, Hailuo &amp; Flow (ASMR, UGC, B-Roll, Faceless).</div>
+                </div>
+                <a class="btn btn-success" href="../downloads/50_Prompt_Video_AI_UGC_Faceless.txt" download="50_Prompt_Video_AI_UGC_Faceless.txt" target="_blank" rel="noopener">Download 50 Prompt ↗</a>
+              </div>
             </div>
-            <div class="download-item">
-              <div>
-                <div style="font-weight:700;font-size:14px">Trading_Journal_Template.csv</div>
-                <div class="small muted" style="margin-top:4px">Template jurnal trading lengkap (pair, setup, emosi, R:R, PnL) + 3 contoh log siap buka di Excel/Sheets.</div>
+
+            <div class="file-mockup-card">
+              <div class="file-preview-window">
+                <div class="mock-dots"><span></span><span></span><span></span></div>
+                <div class="mock-sheet-row"><span>Pair</span><span>Setup</span><span>R:R / PnL</span></div>
+                <div class="mock-sheet-row" style="color:#047857"><span>BTC/USDT</span><span>Breakout H1</span><span>2.5 (+37.5)</span></div>
+                <div class="mock-sheet-row"><span>BBCA.JK</span><span>Bounce Daily</span><span>2.4 (OPEN)</span></div>
               </div>
-              <a class="btn btn-success" href="../downloads/Trading_Journal_Template.csv" download="Trading_Journal_Template.csv" target="_blank" rel="noopener">Download Jurnal CSV →</a>
+              <div class="file-mockup-body">
+                <div>
+                  <h3 style="margin-bottom:3px">Trading_Journal_Template.csv</h3>
+                  <div class="small muted">Template jurnal trading lengkap (pair, setup, emosi, R:R, PnL) siap buka di Excel/Sheets.</div>
+                </div>
+                <a class="btn btn-success" href="../downloads/Trading_Journal_Template.csv" download="Trading_Journal_Template.csv" target="_blank" rel="noopener">Download Jurnal CSV ↗</a>
+              </div>
             </div>
           </div>
         </div>
@@ -140,9 +160,9 @@
 
       <section class="section">
         <div class="card">
-          <h2>Ada Saran Skill Prompt atau Fitur Kalkulator Lain?</h2>
-          <p class="muted small" style="margin-bottom:12px">
-            Mau ditambahin preset prompt untuk model tertentu, atau kalkulator compounding / DCA crypto &amp; saham? Tulis saran kamu di bawah.
+          <h2>Ada Saran Preset Prompt atau Fitur Trading Lain?</h2>
+          <p class="muted small" style="margin-bottom:10px">
+            Mau ditambahin preset prompt untuk produk tertentu, atau kalkulator compounding / DCA? Tulis saran kamu di bawah.
           </p>
           <form id="feedback-form">
             <div class="field">
