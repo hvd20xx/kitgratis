@@ -1,0 +1,8 @@
+﻿Tanggal,Tipe,Kategori_50_30_20,Pos_Pengeluaran,Deskripsi,Nominal_IDR,Metode_Bayar,Catatan
+2026-12-01,Pemasukan,Income,Gaji Utama,Gaji bulanan bersih,4500000,Transfer Bank,Pisahkan langsung ke pos masing-masing
+2026-12-01,Pengeluaran,Pokok (50-55%),Tempat Tinggal,Bayar kos bulan Desember,1200000,Transfer Bank,Lunas awal bulan
+2026-12-01,Tabungan,Tabungan (25%),Dana Darurat,Transfer ke rekening/RDPU terpisah,1125000,Auto-Debet,Jangan diganggu kecuali darurat
+2026-12-02,Pengeluaran,Pokok (50-55%),Belanja Bahan Masak,Belanja meal prep mingguan (ayam/telur/sayur),135000,QRIS,Untuk stok makan 5 hari
+2026-12-02,Pengeluaran,Pokok (50-55%),Transportasi,Isi BBM / e-money komuter,50000,e-Wallet,
+2026-12-03,Pengeluaran,Jajan (20%),Kopi & Hiburan,Kopi susu bareng teman,28000,QRIS,Masih aman dalam batas jajan
+2026-12-04,Pengeluaran,Pokok (50-55%),Kuota & Listrik,Token listrik kos + paket data,150000,Virtual Account,

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id" style="--accent:#047857;--accent-soft:#ecfdf5">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kalkulator Anti-Boncos &amp; 30 Resep Meal Prep Hemat — KitGratis</title>
+  <meta name="description" content="Kalkulator budget anak kos &amp; pekerja, jatah makan harian otomatis, plus file CSV Tracker Gaji dan 30 Resep Meal Prep Hemat." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../"><span class="brand-dot"></span> KitGratis</a>
+      <nav class="nav-links" aria-label="Navigasi">
+        <a class="nav-pill" href="../">Beranda</a>
+        <a class="nav-pill" href="../pilihan/">Pilihan Momen</a>
+        <a class="nav-pill active" href="./">Anti-Boncos</a>
+        <a class="nav-pill" href="../karir-ats/">Karir &amp; ATS</a>
+        <a class="nav-pill" href="../kreator-ai/">Kreator &amp; AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">Keuangan Kos &amp; Pekerja · Gratis</span>
+      <h1>Kalkulator Anti-Boncos + Paket 30 Resep Hemat</h1>
+      <p class="lead">
+        Biar gaji gak cuma numpang lewat di tanggal muda. Cek pembagian pos pengeluaran &amp; batas jajan harian kamu langsung di sini, lalu download tracker sheet + 30 resep meal prep hematnya.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2>1. Kalkulator Pembagian Gaji &amp; Uang Bulanan</h2>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="field">
+            <label for="income-input">Pemasukan / Uang Bulanan (Rp)</label>
+            <input id="income-input" class="input" type="number" min="500000" step="100000" value="4500000" />
+          </div>
+          <div class="field">
+            <label for="mode-select">Strategi Pembagian</label>
+            <select id="mode-select" class="select">
+              <option value="kos">Mode Hemat Anak Kos (55% Pokok / 20% Jajan / 25% Tabung)</option>
+              <option value="balanced">Rule Standar 50 / 30 / 20 (Pokok / Keinginan / Tabung)</option>
+              <option value="aggressive">Mode Kejar Dana Darurat (45% Pokok / 15% Jajan / 40% Tabung)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px">
+          <div class="field">
+            <label for="rent-input">Biaya Kos / Cicilan Tetap (Rp)</label>
+            <input id="rent-input" class="input" type="number" min="0" step="50000" value="1200000" />
+          </div>
+          <div class="field">
+            <label for="days-input">Jumlah Hari dalam Sebulan</label>
+            <input id="days-input" class="input" type="number" min="28" max="31" value="30" />
+          </div>
+        </div>
+
+        <div class="stat-grid" style="margin-top:16px" id="budget-stats"></div>
+        <div id="budget-bars" style="margin-top:16px;display:flex;flex-direction:column;gap:12px"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2>2. Preview 5 dari 30 Resep Meal Prep Hemat</h2>
+        <p class="muted small" style="margin-bottom:14px">
+          Menu simpel modal Rp8rb–Rp15rb per porsi, tinggal masak sekali untuk 2–3 hari. 25 resep lainnya + daftar belanja mingguan ada di file panduan di bawah.
+        </p>
+        <div class="grid-2" id="recipe-preview"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div id="sponsor-gate"></div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2>Ada Saran Fitur atau Resep Tambahan?</h2>
+        <p class="muted small" style="margin-bottom:12px">
+          Menurut kamu kalkulatornya perlu ditambah fitur apa (misal cicilan paylater, dana nikah, atau menu akhir bulan tanpa kompor)? Tulis di sini ya.
+        </p>
+        <form id="feedback-form">
+          <div class="field">
+            <label for="fb-text">Saran Kamu</label>
+            <textarea id="fb-text" class="textarea" placeholder="Tulis ide fitur atau resep anak kos..."></textarea>
+          </div>
+          <div style="margin-top:10px">
+            <button type="submit" class="btn btn-outline">Kirim Saran</button>
+          </div>
+        </form>
+        <div id="feedback-status" style="margin-top:10px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>KitGratis · Anti-Boncos &amp; Meal Prep</span>
+      <span>Data kalkulator diproses langsung di browser kamu (tidak dikirim ke server).</span>
+    </div>
+  </footer>
+
+  <script src="../assets/locker.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

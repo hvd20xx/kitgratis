@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KitGratis — Kumpulan Tools, Template & Pilihan Momen Gratis</title>
+  <meta name="description" content="Kumpulan web tools, template gratis, dan kurasi barang sesuai momen (Natal, Liburan, Ramadan, Harian) — dibangun terbuka dari saran komunitas." />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./"><span class="brand-dot"></span> KitGratis</a>
+      <nav class="nav-links" aria-label="Navigasi">
+        <a class="nav-pill active" href="./">Beranda</a>
+        <a class="nav-pill" href="./pilihan/">Pilihan Momen</a>
+        <a class="nav-pill" href="./anti-boncos/">Anti-Boncos</a>
+        <a class="nav-pill" href="./karir-ats/">Karir &amp; ATS</a>
+        <a class="nav-pill" href="./kreator-ai/">Kreator &amp; AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">Build in Public · 100% Gratis</span>
+      <h1>Tools &amp; Template Praktis Tanpa Login Ribet</h1>
+      <p class="lead">
+        Kumpulan micro-web kecil yang dibuat buat bantu kebutuhan harian — mulai dari pilih barang sesuai momen, atur gaji anak kos, siapin CV ATS, sampai generator prompt video AI &amp; kalkulator risk trading.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="grid-2">
+        <a class="card card-link" href="./pilihan/" style="--accent:#c2410c;--accent-soft:#fff7ed">
+          <div>
+            <span class="kicker">Kurasi Momen &amp; Kebutuhan</span>
+            <h2>Pilihan Barang per Momen</h2>
+            <p class="muted">
+              Cari barang berdasarkan momen: <strong>Edisi Natal &amp; Kado</strong>, <strong>Liburan &amp; Travel</strong>, <strong>Ramadan &amp; Hari Raya</strong>, sampai kebutuhan WFH &amp; harian. Bisa filter budget &amp; Shopee Mall.
+            </p>
+          </div>
+          <span class="btn btn-primary">Buka Pilihan Momen →</span>
+        </a>
+
+        <a class="card card-link" href="./anti-boncos/" style="--accent:#047857;--accent-soft:#ecfdf5">
+          <div>
+            <span class="kicker">Keuangan &amp; Anak Kos</span>
+            <h2>Kalkulator Anti-Boncos + 30 Resep Hemat</h2>
+            <p class="muted">
+              Hitung jatah harian dari gaji bulanan (mode 50/30/20 atau Mode Hemat Anak Kos), plus paket CSV Tracker Gaji &amp; ebook 30 resep meal prep hemat.
+            </p>
+          </div>
+          <span class="btn btn-primary">Buka Anti-Boncos →</span>
+        </a>
+
+        <a class="card card-link" href="./karir-ats/" style="--accent:#1d4ed8;--accent-soft:#eff6ff">
+          <div>
+            <span class="kicker">Karir &amp; Pencari Kerja</span>
+            <h2>Cek Kesiapan CV ATS + Contekan HRD</h2>
+            <p class="muted">
+              Tes skor kesiapan CV kamu dalam 30 detik (10 poin pengecekan ATS), lengkap dengan 3 template CV ATS siap pakai &amp; 20 jawaban interview metode STAR.
+            </p>
+          </div>
+          <span class="btn btn-primary">Buka Karir &amp; ATS →</span>
+        </a>
+
+        <a class="card card-link" href="./kreator-ai/" style="--accent:#4338ca;--accent-soft:#eef2ff">
+          <div>
+            <span class="kicker">Konten AI &amp; Trading</span>
+            <h2>Generator Prompt Video AI &amp; Risk Calc</h2>
+            <p class="muted">
+              Bikin prompt video AI (ASMR produk, B-Roll, Faceless, UGC) dalam 1 klik + kalkulator Position Size &amp; Risk/Reward trading, plus 50 prompt pack &amp; template jurnal.
+            </p>
+          </div>
+          <span class="btn btn-primary">Buka Kreator &amp; AI →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2>Punya Ide Fitur atau Kategori Baru?</h2>
+        <p class="muted small" style="margin-bottom:12px">
+          Web ini masih terus dirapikan berdasarkan masukan teman-teman di Threads. Kalau ada fitur, kategori barang, atau template gratis yang kamu butuhin, tulis di bawah atau langsung balas di postingan Threads kami.
+        </p>
+        <form id="feedback-form">
+          <div class="field">
+            <label for="fb-text">Saran Fitur / Kategori</label>
+            <textarea id="fb-text" class="textarea" placeholder="Contoh: tambahin kategori kado tukar kado kantor di bawah 100rb, atau kalkulator KPR..."></textarea>
+          </div>
+          <div style="margin-top:10px">
+            <button type="submit" class="btn btn-outline">Simpan Saran</button>
+          </div>
+        </form>
+        <div id="feedback-status" style="margin-top:10px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>KitGratis — Tools &amp; Template Gratis untuk Sehari-hari.</span>
+      <span>Beberapa tautan produk merupakan tautan afiliasi Shopee tanpa biaya tambahan bagi pembeli.</span>
+    </div>
+  </footer>
+
+  <script src="./assets/locker.js"></script>
+  <script>
+    window.KitGratis.initFeedbackForm({ pageId: 'hub' });
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id" style="--accent:#1d4ed8;--accent-soft:#eff6ff">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cek Skor CV ATS &amp; Contekan Interview HRD — KitGratis</title>
+  <meta name="description" content="Checklist 10 poin kesiapan CV ATS, kerangka jawaban HRD metode STAR, plus 3 template CV ATS &amp; 20 jawaban interview gratis." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../"><span class="brand-dot"></span> KitGratis</a>
+      <nav class="nav-links" aria-label="Navigasi">
+        <a class="nav-pill" href="../">Beranda</a>
+        <a class="nav-pill" href="../pilihan/">Pilihan Momen</a>
+        <a class="nav-pill" href="../anti-boncos/">Anti-Boncos</a>
+        <a class="nav-pill active" href="./">Karir &amp; ATS</a>
+        <a class="nav-pill" href="../kreator-ai/">Kreator &amp; AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">Info Loker &amp; Persiapan Kerja · Gratis</span>
+      <h1>Cek Skor CV ATS + Contekan Interview HRD</h1>
+      <p class="lead">
+        Sering kirim lamaran tapi mentok gak dipanggil interview? Cek dulu apakah CV kamu sudah ramah sistem ATS dengan 10 poin di bawah, lalu ambil 3 template CV bersih + contekan 20 jawaban HRD gratis.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+          <div>
+            <h2>1. Tes 10 Poin Kesiapan CV ATS Kamu</h2>
+            <p class="small muted" style="margin:0">Centang poin yang sudah terpenuhi di CV kamu sekarang.</p>
+          </div>
+          <div class="stat-box" style="min-width:170px;text-align:center">
+            <div class="stat-label">Skor Kesiapan ATS</div>
+            <div class="stat-value" id="ats-score" style="color:var(--accent)">0%</div>
+          </div>
+        </div>
+
+        <div class="meter" style="margin-top:12px">
+          <div class="meter-fill" id="ats-bar" style="width:0%"></div>
+        </div>
+        <div id="ats-verdict" class="notice" style="margin-top:12px">
+          Centang poin di bawah untuk melihat evaluasi CV kamu.
+        </div>
+
+        <div class="check-list" style="margin-top:14px" id="ats-checklist"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2>2. Preview 5 Pertanyaan Menjebak HRD &amp; Pola Jawabnya</h2>
+        <p class="muted small" style="margin-bottom:14px">
+          Gunakan pola <strong>STAR (Situation, Task, Action, Result)</strong> biar jawaban terdengar terstruktur dan tidak muter-muter. 15 pertanyaan lainnya ada di paket download di bawah.
+        </p>
+        <div class="check-list" id="hrd-preview"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div id="sponsor-gate"></div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2>Masukan atau Request Posisi Loker Tertentu?</h2>
+        <p class="muted small" style="margin-bottom:12px">
+          Kalau butuh contoh CV atau pertanyaan user interview untuk divisi spesifik (misal Admin, Sales, Finance, IT, atau Fresh Grad), tulis saran kamu di bawah.
+        </p>
+        <form id="feedback-form">
+          <div class="field">
+            <label for="fb-text">Saran Kamu</label>
+            <textarea id="fb-text" class="textarea" placeholder="Tulis posisi atau topik interview yang ingin ditambahkan..."></textarea>
+          </div>
+          <div style="margin-top:10px">
+            <button type="submit" class="btn btn-outline">Kirim Saran</button>
+          </div>
+        </form>
+        <div id="feedback-status" style="margin-top:10px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>KitGratis · Karir &amp; CV ATS</span>
+      <span>Semua template bisa langsung dicetak ke PDF atau disalin ke Word / Google Docs.</span>
+    </div>
+  </footer>
+
+  <script src="../assets/locker.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

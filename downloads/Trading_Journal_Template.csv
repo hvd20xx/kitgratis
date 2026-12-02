@@ -1,0 +1,4 @@
+﻿Trade_No,Tanggal,Market_Pair,Arah,Setup_Strategi,Modal_Akun,Risk_Pct,Entry,Stop_Loss,Take_Profit,Position_Size_Unit,RR_Plan,Hasil_PnL,Status,Evaluasi_Emosi
+1,2026-12-01,BTC/USDT,LONG,Breakout Retest H1,1000,1.5,95200,94000,98200,0.0125,2.5,+37.50,WIN,Disiplin tunggu konfirmasi candle close
+2,2026-12-01,XAU/USD,SHORT,Supply Zone M15,1000,1.0,2655,2665,2630,0.10,2.5,-10.00,LOSS,Setup valid kena SL wajar tidak revenge trade
+3,2026-12-02,BBCA.JK,LONG,Support Bounce Daily,10000000,1.5,9800,9550,10400,600,2.4,0,OPEN,Sesuai trading plan SL terpasang otomatis
