@@ -21,120 +21,142 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <span class="kicker">Konten AI &amp; Trading · Gratis</span>
-      <h1>Generator Prompt Video AI + Risk Calculator Trading</h1>
-      <p class="lead">
-        Dua tools kecil buat yang lagi fokus ngonten AI atau disiplin risk management trading. Pakai generator &amp; kalkulatornya langsung di bawah, lalu ambil paket 50 Prompt Video AI + Template Jurnal Trading CSV gratis.
-      </p>
-    </section>
+  <main class="wrap workspace-stage">
+    <div id="frontdoor-overlay" class="frontdoor-overlay" hidden></div>
 
-    <section class="section">
-      <div class="chip-row" id="tool-tabs" style="margin-bottom:14px">
-        <button type="button" class="chip active" data-tab="ai">🎬 Generator Prompt Video AI</button>
-        <button type="button" class="chip" data-tab="trading">📈 Kalkulator Position Size &amp; R:R</button>
-      </div>
-
-      <div class="card" id="panel-ai">
-        <h2>Generator Prompt Video AI (Kling / Veo / Flow / Hailuo)</h2>
-        <div class="grid-3" style="margin-top:12px">
-          <div class="field">
-            <label for="ai-format">Format Video</label>
-            <select id="ai-format" class="select">
-              <option value="asmr">ASMR Produk / Unboxing</option>
-              <option value="broll">Cinematic B-Roll Estetik</option>
-              <option value="faceless">Faceless Explainer / Story</option>
-              <option value="ugc">UGC Hook 3 Detik</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="ai-lighting">Nuansa Cahaya / Mood</label>
-            <select id="ai-lighting" class="select">
-              <option value="morning">Warm Morning Window Light</option>
-              <option value="studio">Clean Softbox Studio</option>
-              <option value="moody">Moody Dramatic Rim Light</option>
-              <option value="outdoor">Golden Hour Outdoor</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="ai-ratio">Aspek Rasio &amp; Gerak</label>
-            <select id="ai-ratio" class="select">
-              <option value="9:16, slow handheld push-in">9:16 Vertikal (Push-In)</option>
-              <option value="9:16, static tripod macro">9:16 Vertikal (Static Macro)</option>
-              <option value="16:9, smooth dolly tracking">16:9 Landscape (Dolly)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field" style="margin-top:12px">
-          <label for="ai-subject">Subjek / Produk / Adegan Utama</label>
-          <input id="ai-subject" class="input" type="text" value="matte black insulated coffee tumbler on wooden desk with morning steam" />
-        </div>
-
-        <div style="margin-top:14px">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-            <span class="small" style="font-weight:700">Hasil Prompt Siap Pakai</span>
-            <button type="button" class="chip" id="copy-prompt-btn">Salin Prompt</button>
-          </div>
-          <div class="code-box" id="ai-output"></div>
-        </div>
-      </div>
-
-      <div class="card" id="panel-trading" hidden>
-        <h2>Kalkulator Position Size &amp; Risk/Reward Trading</h2>
-        <p class="small muted" style="margin-bottom:12px">
-          Biar gak over-lot atau kejebak FOMO sebelum entry. Masukkan modal dan jarak Stop Loss untuk tahu ukuran posisi ideal.
+    <div id="workspace-shell" class="workspace-shell is-locked">
+      <section class="hero">
+        <span class="kicker">Konten AI &amp; Trading · Gratis</span>
+        <h1>Generator Prompt Video AI + Risk Calculator Trading</h1>
+        <p class="lead">
+          Pakai generator prompt &amp; kalkulator risk management langsung di sini, lalu ambil paket 50 Prompt Video AI + Template Jurnal Trading CSV gratis.
         </p>
-        <div class="grid-3">
-          <div class="field">
-            <label for="tr-equity">Modal Akun (Rp atau USD)</label>
-            <input id="tr-equity" class="input" type="number" min="1" step="any" value="10000000" />
+      </section>
+
+      <section class="section">
+        <div class="chip-row" id="tool-tabs" style="margin-bottom:12px">
+          <button type="button" class="chip active" data-tab="ai">🎬 Generator Prompt Video AI</button>
+          <button type="button" class="chip" data-tab="trading">📈 Kalkulator Position Size &amp; R:R</button>
+        </div>
+
+        <div class="card" id="panel-ai">
+          <h2>Generator Prompt Video AI (Kling / Veo / Flow / Hailuo)</h2>
+          <div class="grid-3" style="margin-top:12px">
+            <div class="field">
+              <label for="ai-format">Format Video</label>
+              <select id="ai-format" class="select">
+                <option value="asmr">ASMR Produk / Unboxing</option>
+                <option value="broll">Cinematic B-Roll Estetik</option>
+                <option value="faceless">Faceless Explainer / Story</option>
+                <option value="ugc">UGC Hook 3 Detik</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ai-lighting">Nuansa Cahaya / Mood</label>
+              <select id="ai-lighting" class="select">
+                <option value="morning">Warm Morning Window Light</option>
+                <option value="studio">Clean Softbox Studio</option>
+                <option value="moody">Moody Dramatic Rim Light</option>
+                <option value="outdoor">Golden Hour Outdoor</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ai-ratio">Aspek Rasio &amp; Gerak</label>
+              <select id="ai-ratio" class="select">
+                <option value="9:16, slow handheld push-in">9:16 Vertikal (Push-In)</option>
+                <option value="9:16, static tripod macro">9:16 Vertikal (Static Macro)</option>
+                <option value="16:9, smooth dolly tracking">16:9 Landscape (Dolly)</option>
+              </select>
+            </div>
           </div>
-          <div class="field">
-            <label for="tr-risk">Risiko per Trade (%)</label>
-            <input id="tr-risk" class="input" type="number" min="0.1" max="20" step="0.1" value="1.5" />
+
+          <div class="field" style="margin-top:12px">
+            <label for="ai-subject">Subjek / Produk / Adegan Utama</label>
+            <input id="ai-subject" class="input" type="text" value="matte black insulated coffee tumbler on wooden desk with morning steam" />
           </div>
-          <div class="field">
-            <label for="tr-entry">Harga Entry</label>
-            <input id="tr-entry" class="input" type="number" min="0.0001" step="any" value="5000" />
-          </div>
-          <div class="field">
-            <label for="tr-sl">Harga Stop Loss (SL)</label>
-            <input id="tr-sl" class="input" type="number" min="0.0001" step="any" value="4750" />
-          </div>
-          <div class="field">
-            <label for="tr-tp">Harga Take Profit (TP)</label>
-            <input id="tr-tp" class="input" type="number" min="0.0001" step="any" value="5750" />
+
+          <div style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <span class="small" style="font-weight:700">Hasil Prompt Siap Pakai</span>
+              <button type="button" class="chip" id="copy-prompt-btn">Salin Prompt</button>
+            </div>
+            <div class="code-box" id="ai-output"></div>
           </div>
         </div>
 
-        <div class="stat-grid" style="margin-top:16px" id="tr-stats"></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div id="sponsor-gate"></div>
-    </section>
-
-    <section class="section">
-      <div class="card">
-        <h2>Ada Saran Skill Prompt atau Fitur Kalkulator Lain?</h2>
-        <p class="muted small" style="margin-bottom:12px">
-          Mau ditambahin preset prompt untuk model tertentu, atau kalkulator compounding / DCA crypto &amp; saham? Tulis saran kamu di bawah.
-        </p>
-        <form id="feedback-form">
-          <div class="field">
-            <label for="fb-text">Saran Kamu</label>
-            <textarea id="fb-text" class="textarea" placeholder="Tulis kategori prompt atau fitur trading yang kamu mau..."></textarea>
+        <div class="card" id="panel-trading" hidden>
+          <h2>Kalkulator Position Size &amp; Risk/Reward Trading</h2>
+          <p class="small muted" style="margin-bottom:12px">
+            Biar gak over-lot atau kejebak FOMO sebelum entry. Masukkan modal dan jarak Stop Loss untuk tahu ukuran posisi ideal.
+          </p>
+          <div class="grid-3">
+            <div class="field">
+              <label for="tr-equity">Modal Akun (Rp atau USD)</label>
+              <input id="tr-equity" class="input" type="number" min="1" step="any" value="10000000" />
+            </div>
+            <div class="field">
+              <label for="tr-risk">Risiko per Trade (%)</label>
+              <input id="tr-risk" class="input" type="number" min="0.1" max="20" step="0.1" value="1.5" />
+            </div>
+            <div class="field">
+              <label for="tr-entry">Harga Entry</label>
+              <input id="tr-entry" class="input" type="number" min="0.0001" step="any" value="5000" />
+            </div>
+            <div class="field">
+              <label for="tr-sl">Harga Stop Loss (SL)</label>
+              <input id="tr-sl" class="input" type="number" min="0.0001" step="any" value="4750" />
+            </div>
+            <div class="field">
+              <label for="tr-tp">Harga Take Profit (TP)</label>
+              <input id="tr-tp" class="input" type="number" min="0.0001" step="any" value="5750" />
+            </div>
           </div>
-          <div style="margin-top:10px">
-            <button type="submit" class="btn btn-outline">Kirim Saran</button>
+
+          <div class="stat-grid" style="margin-top:16px" id="tr-stats"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>File Paket Kreator AI &amp; Trading (Siap Download)</h2>
+          <div class="download-list">
+            <div class="download-item">
+              <div>
+                <div style="font-weight:700;font-size:14px">50_Prompt_Video_AI_UGC_Faceless.txt</div>
+                <div class="small muted" style="margin-top:4px">50 prompt siap pakai untuk Kling, Veo, Hailuo &amp; Flow (ASMR produk, unboxing, B-Roll, dan faceless hook).</div>
+              </div>
+              <a class="btn btn-success" href="../downloads/50_Prompt_Video_AI_UGC_Faceless.txt" download="50_Prompt_Video_AI_UGC_Faceless.txt" target="_blank" rel="noopener">Download 50 Prompt →</a>
+            </div>
+            <div class="download-item">
+              <div>
+                <div style="font-weight:700;font-size:14px">Trading_Journal_Template.csv</div>
+                <div class="small muted" style="margin-top:4px">Template jurnal trading lengkap (pair, setup, emosi, R:R, PnL) + 3 contoh log siap buka di Excel/Sheets.</div>
+              </div>
+              <a class="btn btn-success" href="../downloads/Trading_Journal_Template.csv" download="Trading_Journal_Template.csv" target="_blank" rel="noopener">Download Jurnal CSV →</a>
+            </div>
           </div>
-        </form>
-        <div id="feedback-status" style="margin-top:10px"></div>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <h2>Ada Saran Skill Prompt atau Fitur Kalkulator Lain?</h2>
+          <p class="muted small" style="margin-bottom:12px">
+            Mau ditambahin preset prompt untuk model tertentu, atau kalkulator compounding / DCA crypto &amp; saham? Tulis saran kamu di bawah.
+          </p>
+          <form id="feedback-form">
+            <div class="field">
+              <label for="fb-text">Saran Kamu</label>
+              <textarea id="fb-text" class="textarea" placeholder="Tulis kategori prompt atau fitur trading yang kamu mau..."></textarea>
+            </div>
+            <div style="margin-top:10px">
+              <button type="submit" class="btn btn-outline">Kirim Saran</button>
+            </div>
+          </form>
+          <div id="feedback-status" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">

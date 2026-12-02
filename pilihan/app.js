@@ -33,6 +33,17 @@
   const sortSelect = document.getElementById('sort-select');
   const mallCheck = document.getElementById('mall-only');
 
+  function updateTabCounts() {
+    if (!momentTabs) return;
+    momentTabs.querySelectorAll('.chip').forEach((btn) => {
+      const m = btn.getAttribute('data-moment');
+      const base = btn.getAttribute('data-label') || btn.textContent;
+      if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', base);
+      const count = m === 'all' ? allItems.length : allItems.filter((x) => (x.tags || []).includes(m)).length;
+      btn.textContent = `${base} (${count})`;
+    });
+  }
+
   function applyFilters() {
     const q = searchQuery.trim().toLowerCase();
 
@@ -83,7 +94,7 @@
     gridEl.innerHTML = slice
       .map((item) => {
         const tagHtml = (item.tags || [])
-          .slice(0, 3)
+          .slice(0, 2)
           .map((t) => `<span class="tag-mini">${escapeHtml(TAG_LABELS[t] || t)}</span>`)
           .join('');
         return `
@@ -100,7 +111,7 @@
               </div>
               <div class="product-price">${escapeHtml(item.pf)}</div>
               <div class="product-tags">${tagHtml}</div>
-              <a class="btn btn-primary" style="margin-top:auto" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-primary" style="margin-top:auto;padding:8px 10px;font-size:12.5px" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
                 Cek di Shopee →
               </a>
             </div>
@@ -172,6 +183,7 @@
       const res = await fetch('../data/catalog.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       allItems = await res.json();
+      updateTabCounts();
       applyFilters();
     } catch (err) {
       countEl.textContent = 'Gagal memuat katalog';

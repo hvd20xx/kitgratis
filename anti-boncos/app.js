@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { initSponsorGate, initFeedbackForm } = window.KitGratis;
+  const { initFrontDoorGate, initFeedbackForm } = window.KitGratis;
 
   const MODES = {
     kos: { needs: 0.55, wants: 0.2, save: 0.25, label: 'Mode Hemat Anak Kos' },
@@ -132,25 +132,15 @@
     renderRecipes();
     initFeedbackForm({ pageId: 'anti-boncos' });
 
-    initSponsorGate({
+    initFrontDoorGate({
       packId: 'anti-boncos',
       pool: 'kos_dapur',
-      heading: '3. Download Tracker Gaji CSV + Ebook 30 Resep Meal Prep',
-      subheading:
-        'Buka halaman sponsor Shopee 1x (~4 detik) untuk mengaktifkan tombol download kedua file gratis di bawah.',
-      files: [
-        {
-          title: 'Tracker_Gaji_Anti_Boncos.csv',
-          desc: 'Template pengeluaran harian, kategori 50/30/20, dan log tabungan. Langsung buka di Excel atau Google Sheets.',
-          href: '../downloads/Tracker_Gaji_Anti_Boncos.csv',
-          download: 'Tracker_Gaji_Anti_Boncos.csv',
-        },
-        {
-          title: '30_Resep_Meal_Prep_Hemat.html',
-          desc: 'Ebook rapi berisi 30 resep hemat anak kos + daftar belanja mingguan (bisa langsung Ctrl+P -> Save as PDF).',
-          href: '../downloads/30_Resep_Meal_Prep_Hemat.html',
-          download: '',
-        },
+      title: 'Buka Kalkulator Anti-Boncos & 30 Resep Hemat',
+      desc: 'Cukup klik 1x halaman sponsor Shopee di bawah (~4 detik), seluruh kalkulator budget + file download langsung terbuka tanpa login.',
+      bullets: [
+        'Kalkulator batas jajan & makan harian anak kos/pekerja',
+        'Tracker_Gaji_Anti_Boncos.csv (siap buka di Excel/Sheets)',
+        'Ebook 30 Resep Meal Prep Hemat + daftar belanja mingguan',
       ],
     });
   }

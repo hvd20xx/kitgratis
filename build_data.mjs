@@ -2,13 +2,35 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT_DIR = 'e:\\cc';
-const OUT_DIR = path.join(ROOT_DIR, 'kitgratis_web', 'data');
+const WEB_DIR = path.join(ROOT_DIR, 'kitgratis_web');
+const OUT_DIR = path.join(WEB_DIR, 'data');
 
 const REG_PATH = path.join(ROOT_DIR, 'high_comm_daily_winners.json');
 const HI_PATH = path.join(ROOT_DIR, 'shopee_highend_high_comm.json');
 
-function loadJson(filePath) {
+function loadJsonIfExists(filePath) {
+  if (!fs.existsSync(filePath)) return [];
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+}
+
+function cleanTitle(raw) {
+  let s = String(raw || '').trim();
+  s = s.replace(/\[[^\]]*\]/g, ' ');
+  s = s.replace(/\(([^)]*(garansi|resmi|promo|ori|original|voucher|diskon|free|bonus|cod|murah|terlaris|new|ready)[^)]*)\)/gi, ' ');
+  const parts = s.split(/\s*(?:\||—|–|\s-\s)\s*/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length > 0) {
+    s = parts.find((p) => p.length >= 8 && !/^(baru|promo|ready|cod|original|terlaris)\b/i.test(p)) || parts[0];
+  }
+  s = s.replace(/\b(BARU!|BARU|ORIGINAL|ORI|GARANSI RESMI|TERLARIS|BEST SELLER|COD|PROMO|MURAH|TERMURAH|READY STOCK|FREE ONGKIR)\b/gi, ' ');
+  s = s.replace(/^[\s\-–—|:•!,.]+|[\s\-–—|:•!,.]+$/g, '');
+  s = s.replace(/\s+/g, ' ').trim();
+
+  if (s.length > 56) {
+    const cut = s.slice(0, 56);
+    const lastSpace = cut.lastIndexOf(' ');
+    s = (lastSpace > 24 ? cut.slice(0, lastSpace) : cut).trim();
+  }
+  return s || String(raw || '').trim().slice(0, 56);
 }
 
 function isValidConsumerItem(item) {
@@ -20,53 +42,67 @@ function isValidConsumerItem(item) {
   if (!url.startsWith('https://s.shopee.co.id/')) return false;
   if (!img.startsWith('http')) return false;
   if (!title || title.length < 4) return false;
-  if (!Number.isFinite(price) || price < 40000 || price > 8000000) return false;
+  if (!Number.isFinite(price) || price < 30000 || price > 8000000) return false;
+  if (/\b(lift rumah|stiker mobil|decal motor|oli mesin)\b/i.test(title)) return false;
   return true;
 }
 
+const NATAL_RE = /\b(natal|christmas|hampers|kado|gift\s*set|parfum|diffuser|aromaterapi|lilin|mug|tumbler|dompet|tas\s*selempang|tas\s*wanita|jam\s*tangan|tws|headphone|speaker|coffee\s*maker|espresso)\b/i;
+const NATAL_BAN = /\b(kursi|mobil|stiker|oli|helm|kompor|vacuum|pel|jemuran|lemari|air\s*fryer|toilet|kamar\s*mandi|wc|bayi|mpasi|sampah|sapu|rak\s*sepatu)\b/i;
+
+const LIBURAN_RE = /\b(koper|travel|ransel|bantal\s*leher|powerbank|power\s*bank|sunscreen|tripod|gimbal|adapter|sandal|kacamata|tumbler)\b/i;
+const LIBURAN_BAN = /\b(air\s*fryer|oven|purifier|kompor|kursi|meja|panci|lemari|stiker|mobil|espresso|kopi|toilet|wc)\b/i;
+
+const RAMADAN_RE = /\b(sajadah|mukena|koko|gamis|hijab|toples|lebaran|ramadan|hampers|air\s*fryer|oven|blender|chopper|food\s*container|setrika|steamer|panci|rice\s*cooker)\b/i;
+const RAMADAN_BAN = /\b(smartwatch|keyboard|mouse|kursi|stiker|mobil|helm|proyektor|bayi|mpasi|toilet|wc)\b/i;
+
+const WFH_RE = /\b(keyboard|mouse|monitor|kursi\s*kerja|kursi\s*ergonomis|meja\s*kerja|lampu\s*meja|ssd|webcam|mic|microphone|tws|earbuds|headphone|charger\s*gan)\b/i;
+const GLOBAL_BAN = /\b(mobil|stiker|lift|toilet|wc)\b/i;
+
 function tagMoments(item) {
-  const text = `${item.title || ''} ${item.keyword || ''} ${item.cekracun_cat || ''}`.toLowerCase();
+  const text = `${item.title || ''} ${item.keyword || ''}`.toLowerCase();
   const niche = String(item.niche || '');
   const price = Number(item.price_idr || 0);
   const estComm = Number(item.est_commission_idr || 0);
-  const rating = Number(item.rating || 0);
-  const isMall = Boolean(item.is_official_shop);
   const tags = new Set();
 
-  if (/(parfum|kado|gift|hampers|jam tangan|sepatu|sneaker|tas|dompet|kopi|espresso|dekor|lampu tidur|aroma|reed diffuser|speaker|earphone|tws|headphone|smartwatch|tumbler|cangkir|mug|sweater|jaket|kemeja|blazer)/.test(text)) {
+  if (price >= 60000 && price <= 1500000 && NATAL_RE.test(text) && !NATAL_BAN.test(text)) {
     tags.add('natal');
   }
-  if (/(powerbank|power bank|charger|gan|koper|ransel|tas|tripod|kamera|sunscreen|sunblock|skincare|travel|tumbler|botol minum|sandal|topi|jas hujan|neck pillow|action cam|kipas mini|fan portable|car holder)/.test(text)) {
+  if (LIBURAN_RE.test(text) && !LIBURAN_BAN.test(text)) {
     tags.add('liburan');
   }
-  if (/(dapur|air fryer|blender|chopper|panci|wajan|pan|kompor|rice cooker|oven|toaster|food container|toples|wadah|setrika|steamer|baju|gamis|koko|mukena|sajadah|hijab|karpet|sprei|vacuum|pel|mop)/.test(text)) {
+  if (RAMADAN_RE.test(text) && !RAMADAN_BAN.test(text)) {
     tags.add('ramadan');
   }
-  if (niche === 'A1_Gadget' || /(keyboard|mouse|monitor|meja|kursi|lampu belajar|desk|ssd|usb hub|webcam|mic|microphone|stand|laptop|tablet|router|speaker|earphone|headset|tws|charger)/.test(text)) {
+  if ((niche === 'A4_KosKita' || niche === 'A2_DapurKita' || niche === 'A3_KulitKita') && price <= 650000 && !GLOBAL_BAN.test(text)) {
+    tags.add('harian');
+  }
+  if ((niche === 'A1_Gadget' || WFH_RE.test(text)) && !GLOBAL_BAN.test(text)) {
     tags.add('wfh');
   }
-  if (niche === 'A4_KosKita' || niche === 'A2_DapurKita' || niche === 'A3_KulitKita') {
-    tags.add('harian');
-  }
-  if (price >= 500000 && estComm >= 50000) {
+  if (price >= 500000 && price <= 7000000 && estComm >= 50000 && !GLOBAL_BAN.test(text)) {
     tags.add('sultan');
-  }
-
-  // Fallback so every item belongs to at least one moment tab
-  if (!tags.has('natal') && !tags.has('liburan') && !tags.has('ramadan')) {
-    tags.add('harian');
-    if (isMall && rating >= 4.8 && price >= 100000) {
-      tags.add('natal');
-    }
   }
 
   return Array.from(tags);
 }
 
+function rankWithinMoment(item, moment) {
+  const accessiblePrice = item.price_idr >= 35000 && item.price_idr <= 500000 ? 1 : 0;
+  const mall = item.is_official_shop ? 1 : 0;
+  const ratingBoost = Number(item.rating || 0) >= 4.85 ? 1 : 0;
+  const baseVelocity = Math.log10(Math.max(10, Number(item.payout_velocity_score || 10)));
+  if (moment === 'sultan') {
+    return (mall * 100) + baseVelocity * 10;
+  }
+  return (accessiblePrice * 300) + (mall * 120) + (ratingBoost * 40) + baseVelocity;
+}
+
 function toCompactCatalogItem(item, tags) {
   return {
     id: String(item.item_id),
-    t: String(item.title).trim(),
+    t: cleanTitle(item.title),
     p: Math.round(Number(item.price_idr)),
     pf: String(item.price_formatted || `Rp${Math.round(Number(item.price_idr)).toLocaleString('id-ID')}`),
     r: Number(Number(item.rating || 4.8).toFixed(2)),
@@ -81,7 +117,7 @@ function toCompactCatalogItem(item, tags) {
 
 function toSponsorItem(item) {
   return {
-    t: String(item.title).trim(),
+    t: cleanTitle(item.title),
     url: String(item.affiliate_link).trim(),
     pf: String(item.price_formatted || `Rp${Math.round(Number(item.price_idr)).toLocaleString('id-ID')}`),
     m: item.is_official_shop ? 1 : 0,
@@ -89,85 +125,93 @@ function toSponsorItem(item) {
 }
 
 function main() {
-  const regRaw = loadJson(REG_PATH);
-  const hiRaw = loadJson(HI_PATH);
+  const regRaw = loadJsonIfExists(REG_PATH);
+  const hiRaw = loadJsonIfExists(HI_PATH);
 
   const byId = new Map();
   for (const raw of [...regRaw, ...hiRaw]) {
     if (!isValidConsumerItem(raw)) continue;
     const id = String(raw.item_id);
     const prev = byId.get(id);
-    const score = Number(raw.payout_velocity_score || raw.conversion_score || 0);
-    if (!prev || score > Number(prev.payout_velocity_score || prev.conversion_score || 0)) {
+    const score = Number(raw.payout_velocity_score || 0);
+    if (!prev || score > Number(prev.payout_velocity_score || 0)) {
       byId.set(id, raw);
     }
   }
 
-  const allValid = Array.from(byId.values()).sort(
+  // Deduplicate near-identical cleaned titles (keep highest velocity)
+  const sortedByScore = Array.from(byId.values()).sort(
     (a, b) => Number(b.payout_velocity_score || 0) - Number(a.payout_velocity_score || 0)
   );
-
-  // Build balanced ~360-item catalog across moments
-  const taggedAll = allValid.map((item) => ({
-    raw: item,
-    tags: tagMoments(item),
-    compact: null,
-  }));
-  for (const entry of taggedAll) {
-    entry.compact = toCompactCatalogItem(entry.raw, entry.tags);
+  const seenTitleKeys = new Set();
+  const allValid = [];
+  for (const item of sortedByScore) {
+    const key = cleanTitle(item.title).toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32);
+    if (key.length >= 10 && seenTitleKeys.has(key)) continue;
+    if (key.length >= 10) seenTitleKeys.add(key);
+    allValid.push(item);
   }
 
-  const targetMoments = ['natal', 'liburan', 'ramadan', 'harian', 'wfh', 'sultan'];
-  const selectedIds = new Set();
-  const catalog = [];
+  const taggedAll = allValid
+    .map((item) => ({
+      raw: item,
+      tags: tagMoments(item),
+    }))
+    .filter((entry) => entry.tags.length > 0);
 
-  // Reserve up to 55 top items per moment first so every tab has rich coverage
+  const targetMoments = ['natal', 'liburan', 'ramadan', 'harian', 'wfh', 'sultan'];
+  const selectedMap = new Map();
+
   for (const moment of targetMoments) {
-    let added = 0;
-    for (const entry of taggedAll) {
-      if (added >= 55) break;
-      if (selectedIds.has(entry.compact.id)) continue;
-      if (entry.tags.includes(moment)) {
-        selectedIds.add(entry.compact.id);
-        catalog.push(entry.compact);
-        added += 1;
+    const matching = taggedAll
+      .filter((e) => e.tags.includes(moment))
+      .sort((a, b) => rankWithinMoment(b.raw, moment) - rankWithinMoment(a.raw, moment));
+
+    for (const entry of matching.slice(0, 60)) {
+      const id = String(entry.raw.item_id);
+      if (!selectedMap.has(id)) {
+        selectedMap.set(id, {
+          ...toCompactCatalogItem(entry.raw, entry.tags),
+          _rank: rankWithinMoment(entry.raw, moment),
+        });
       }
     }
   }
 
-  // Fill remaining slots up to 360 with highest velocity items
-  for (const entry of taggedAll) {
-    if (catalog.length >= 360) break;
-    if (selectedIds.has(entry.compact.id)) continue;
-    selectedIds.add(entry.compact.id);
-    catalog.push(entry.compact);
-  }
+  const catalog = Array.from(selectedMap.values())
+    .sort((a, b) => b._rank - a._rank)
+    .map(({ _rank, ...rest }) => rest);
 
-  // Build 4 sponsor pools (top 40 high-velocity items each)
+  // Build 4 sponsor pools (top 40 high-velocity items each, cleaned titles)
   const hiIds = new Set(hiRaw.filter(isValidConsumerItem).map((x) => String(x.item_id)));
 
   const kosDapur = allValid
-    .filter((x) => x.niche === 'A4_KosKita' || x.niche === 'A2_DapurKita')
+    .filter((x) => (x.niche === 'A4_KosKita' || x.niche === 'A2_DapurKita') && x.price_idr <= 1500000)
     .slice(0, 40)
     .map(toSponsorItem);
 
   const karirGaya = allValid
-    .filter((x) => x.niche === 'A5_GayaKita' || x.niche === 'A1_Gadget')
+    .filter((x) => (x.niche === 'A5_GayaKita' || x.niche === 'A1_Gadget') && x.price_idr <= 1500000)
     .slice(0, 40)
     .map(toSponsorItem);
 
   const kreatorPrimary = allValid.filter(
     (x) =>
       Number(x.price_idr) >= 200000 &&
+      Number(x.price_idr) <= 4000000 &&
       (x.niche === 'A1_Gadget' || hiIds.has(String(x.item_id)))
   );
-  const kreatorGadgetFirst = [
+  const kreatorHighend = [
     ...kreatorPrimary.filter((x) => x.niche === 'A1_Gadget'),
     ...kreatorPrimary.filter((x) => x.niche !== 'A1_Gadget'),
-  ];
-  const kreatorHighend = kreatorGadgetFirst.slice(0, 40).map(toSponsorItem);
+  ]
+    .slice(0, 40)
+    .map(toSponsorItem);
 
-  const general = allValid.slice(0, 40).map(toSponsorItem);
+  const general = allValid
+    .filter((x) => x.price_idr <= 1500000)
+    .slice(0, 40)
+    .map(toSponsorItem);
 
   const sponsors = {
     kos_dapur: kosDapur,
@@ -185,19 +229,15 @@ function main() {
     momentCounts[m] = catalog.filter((c) => c.tags.includes(m)).length;
   }
 
-  console.log('Valid unique consumer items:', allValid.length);
+  console.log('Valid unique consumer items (deduped):', allValid.length);
   console.log('Catalog items written:', catalog.length);
-  console.log('Catalog moment distribution:', momentCounts);
-  console.log('Sponsor pool counts:', {
+  console.log('Moment counts:', momentCounts);
+  console.log('Sponsor pools:', {
     kos_dapur: kosDapur.length,
     karir_gaya: karirGaya.length,
     kreator_highend: kreatorHighend.length,
     general: general.length,
   });
-
-  const maxPrice = Math.max(...catalog.map((c) => c.p));
-  const invalidUrls = catalog.filter((c) => !c.url.startsWith('https://s.shopee.co.id/')).length;
-  console.log('Max price in catalog:', maxPrice, 'Invalid URLs:', invalidUrls);
 }
 
 main();

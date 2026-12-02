@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { initSponsorGate, initFeedbackForm } = window.KitGratis;
+  const { initFrontDoorGate, initFeedbackForm } = window.KitGratis;
 
   const FORMAT_SPECS = {
     asmr: {
@@ -149,25 +149,15 @@
 
     initFeedbackForm({ pageId: 'kreator-ai' });
 
-    initSponsorGate({
+    initFrontDoorGate({
       packId: 'kreator-ai',
       pool: 'kreator_highend',
-      heading: 'Download Pack 50 Prompt Video AI + Template Jurnal Trading',
-      subheading:
-        'Buka link sponsor Shopee 1x (~4 detik) untuk mengaktifkan tombol download 50 Prompt Video AI & CSV Trading Journal.',
-      files: [
-        {
-          title: '50_Prompt_Video_AI_UGC_Faceless.txt',
-          desc: '50 prompt siap pakai untuk Kling, Veo, Hailuo & Flow (ASMR produk, unboxing, B-Roll, dan faceless hook).',
-          href: '../downloads/50_Prompt_Video_AI_UGC_Faceless.txt',
-          download: '50_Prompt_Video_AI_UGC_Faceless.txt',
-        },
-        {
-          title: 'Trading_Journal_Template.csv',
-          desc: 'Template jurnal trading lengkap (pair, setup, emosi, R:R, PnL) + 3 contoh log siap buka di Excel/Sheets.',
-          href: '../downloads/Trading_Journal_Template.csv',
-          download: 'Trading_Journal_Template.csv',
-        },
+      title: 'Buka Generator Prompt AI & Risk Calc Trading',
+      desc: 'Cukup klik 1x halaman sponsor Shopee di bawah (~4 detik), langsung kebuka Generator Prompt Video AI, Kalkulator Position Size, 50 Prompt Pack & Jurnal CSV.',
+      bullets: [
+        'Generator Prompt Video AI (Kling / Veo / Flow / UGC)',
+        'Kalkulator Position Size & Risk:Reward Trading',
+        'Download 50 Prompt Video AI + Template Jurnal Trading CSV',
       ],
     });
   }

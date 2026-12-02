@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { initSponsorGate, initFeedbackForm } = window.KitGratis;
+  const { initFrontDoorGate, initFeedbackForm } = window.KitGratis;
 
   const ATS_ITEMS = [
     'Layout 1 kolom bersih (tidak pakai desain Canva 2 kolom, ikon grafis, atau text-box bertumpuk).',
@@ -97,25 +97,15 @@
     renderHrd();
     initFeedbackForm({ pageId: 'karir-ats' });
 
-    initSponsorGate({
+    initFrontDoorGate({
       packId: 'karir-ats',
       pool: 'karir_gaya',
-      heading: '3. Download 3 Template CV ATS + 20 Contekan Interview HRD',
-      subheading:
-        'Buka link sponsor Shopee 1x (~4 detik) untuk membuka semua template CV ATS (Fresh Grad, Berpengalaman, Admin/Tech) & panduan jawab HRD.',
-      files: [
-        {
-          title: 'Template_CV_ATS_Indonesia.html',
-          desc: '3 variasi layout CV ATS 1-kolom siap edit langsung di browser & cetak ke PDF (atau salin ke Word/Docs).',
-          href: '../downloads/Template_CV_ATS_Indonesia.html',
-          download: '',
-        },
-        {
-          title: 'Contekan_Interview_HRD.html',
-          desc: '20 pertanyaan HRD & User paling sering keluar lengkap dengan skrip jawaban metode STAR.',
-          href: '../downloads/Contekan_Interview_HRD.html',
-          download: '',
-        },
+      title: 'Buka Tes CV ATS + 3 Template & Contekan HRD',
+      desc: 'Klik 1x halaman sponsor Shopee di bawah (~4 detik), langsung kebuka tes skor CV ATS, 3 template CV siap edit, dan 20 skrip jawaban HRD.',
+      bullets: [
+        'Audit 10 poin kesiapan CV ATS secara instan',
+        '3 Template CV ATS (Fresh Grad, Berpengalaman, Digital/Tech)',
+        '20 Contekan Interview HRD & User pakai metode STAR',
       ],
     });
   }

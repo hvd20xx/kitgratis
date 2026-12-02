@@ -11,6 +11,14 @@
     }
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function pickSponsor(poolItems) {
     if (!Array.isArray(poolItems) || poolItems.length === 0) return null;
     const idx = Math.floor(Math.random() * poolItems.length);
@@ -18,7 +26,7 @@
   }
 
   function getUnlockKey(packId) {
-    return `kitgratis_unlock_${packId}`;
+    return `kitgratis_frontdoor_${packId}`;
   }
 
   function isUnlocked(packId) {
@@ -26,8 +34,7 @@
       const raw = localStorage.getItem(getUnlockKey(packId));
       if (!raw) return false;
       const parsed = JSON.parse(raw);
-      if (!parsed || !parsed.ts) return false;
-      return Date.now() - parsed.ts < TTL_MS;
+      return Boolean(parsed && parsed.ts && Date.now() - parsed.ts < TTL_MS);
     } catch {
       return false;
     }
@@ -44,23 +51,24 @@
     }
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  async function initSponsorGate(options) {
-    const container = document.getElementById(options.containerId || 'sponsor-gate');
-    if (!container) return;
+  async function initFrontDoorGate(options) {
+    const shell = document.getElementById(options.shellId || 'workspace-shell');
+    const overlay = document.getElementById(options.overlayId || 'frontdoor-overlay');
+    if (!shell || !overlay) return;
 
     const packId = options.packId || 'default';
     const poolName = options.pool || 'general';
-    const files = Array.isArray(options.files) ? options.files : [];
     const dataPath = options.sponsorsPath || '../data/sponsors.json';
     const src = getQueryParam('src');
+
+    if (isUnlocked(packId)) {
+      shell.classList.remove('is-locked');
+      overlay.hidden = true;
+      return;
+    }
+
+    shell.classList.add('is-locked');
+    overlay.hidden = false;
 
     let sponsorsData = null;
     try {
@@ -70,91 +78,55 @@
       sponsorsData = null;
     }
 
-    const poolItems =
-      (sponsorsData && (sponsorsData[poolName] || sponsorsData.general)) || [];
+    const poolItems = (sponsorsData && (sponsorsData[poolName] || sponsorsData.general)) || [];
     let currentSponsor = pickSponsor(poolItems);
 
-    const unlockedInitially = isUnlocked(packId);
+    const bullets = Array.isArray(options.bullets) ? options.bullets : [];
+    const bulletsHtml = bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('');
 
-    const fileCardsHtml = files
-      .map(
-        (f, i) => `
-      <div class="download-item">
-        <div>
-          <div style="font-weight:700;font-size:14px">${escapeHtml(f.title)}</div>
-          <div class="small muted" style="margin-top:4px">${escapeHtml(f.desc)}</div>
+    overlay.innerHTML = `
+      <div class="frontdoor-card" role="dialog" aria-modal="true" aria-labelledby="fd-title">
+        <div class="fd-top">
+          <span class="kicker" style="margin:0">Gratis · 0 Login · 1x Akses</span>
+          ${src ? `<span class="small muted">via @${escapeHtml(src)}</span>` : ''}
         </div>
-        <a
-          class="btn ${unlockedInitially ? 'btn-success' : 'btn-disabled'}"
-          data-gate-download="${i}"
-          href="${escapeHtml(f.href)}"
-          ${f.download ? `download="${escapeHtml(f.download)}"` : ''}
-          target="_blank"
-          rel="noopener"
-        >${unlockedInitially ? 'Download / Buka File →' : 'Terkunci (Klik Langkah 1 dulu)'}</a>
-      </div>`
-      )
-      .join('');
+        <h2 id="fd-title" style="margin:10px 0 6px">${escapeHtml(options.title || 'Buka Akses Web & File Gratis')}</h2>
+        <p class="small muted" style="margin:0 0 12px">${escapeHtml(options.desc || 'Preview halaman ada di belakang. Cukup buka halaman sponsor Shopee 1x (~4 detik) untuk membuka semua tools & file download sekaligus.')}</p>
+        ${bulletsHtml ? `<ul class="fd-bullets">${bulletsHtml}</ul>` : ''}
 
-    container.innerHTML = `
-      <div class="gate-box">
-        <div class="gate-header">
-          <div>
-            <h3 style="margin:0">${escapeHtml(options.heading || 'Ambil Paket File Lengkap (Gratis)')}</h3>
-            <div class="small muted">${escapeHtml(options.subheading || '100% gratis tanpa daftar email. Cukup bantu klik 1 sponsor Shopee untuk membuka semua tombol download.')}</div>
-          </div>
-          <span class="gate-badge ${unlockedInitially ? 'unlocked' : ''}" id="gate-status-badge">
-            ${unlockedInitially ? '✓ Terbuka (24 Jam)' : '🔒 Belum Terbuka'}
-          </span>
-        </div>
-
-        <div class="sponsor-preview" id="gate-sponsor-preview">
-          <div>
-            <div class="small muted">Sponsor Pilihan Hari Ini ${src ? `(via @${escapeHtml(src)})` : ''}</div>
-            <div style="font-weight:700;font-size:14px" id="gate-sponsor-title">
-              ${currentSponsor ? escapeHtml(currentSponsor.t) : 'Rekomendasi Pilihan Shopee Mall'}
+        <div class="sponsor-preview">
+          <div style="min-width:0;flex:1">
+            <div class="small muted" style="font-size:11.5px;font-weight:700">SPONSOR SHOPEE HARI INI</div>
+            <div style="font-weight:700;font-size:13.5px;margin-top:2px" id="fd-sponsor-title">
+              ${currentSponsor ? escapeHtml(currentSponsor.t) : 'Produk Pilihan Shopee Mall'}
             </div>
-            <div class="small muted" id="gate-sponsor-meta">
+            <div class="small muted" id="fd-sponsor-meta">
               ${currentSponsor ? `${escapeHtml(currentSponsor.pf)}${currentSponsor.m ? ' · Shopee Mall' : ''}` : 'Shopee Indonesia'}
             </div>
           </div>
-          <button type="button" class="chip" id="gate-reroll-btn" title="Ganti produk sponsor lain">↻ Ganti Sponsor</button>
+          <button type="button" class="chip" id="fd-reroll-btn" title="Ganti sponsor lain">↻ Ganti</button>
         </div>
 
-        <div class="gate-actions">
-          <button type="button" class="btn btn-primary" id="gate-step1-btn">
-            ${unlockedInitially ? '✓ Sponsor Sudah Diklik (Klik Lagi Jika Mau Cek)' : '1. Buka Link Sponsor di Shopee (Dukung Gratis)'}
-          </button>
-          <span class="small muted" id="gate-timer-msg" style="align-self:center">
-            ${unlockedInitially ? 'Semua file siap diunduh di bawah.' : 'Setelah halaman Shopee terbuka ~4 detik, tombol download otomatis aktif.'}
-          </span>
-        </div>
+        <button type="button" class="btn btn-primary btn-full" id="fd-unlock-btn">
+          Buka Akses Web via Shopee →
+        </button>
 
-        <div class="download-list">
-          ${fileCardsHtml}
+        <div class="fd-progress-wrap" id="fd-progress-wrap" hidden>
+          <div class="meter" style="margin-top:10px">
+            <div class="meter-fill" id="fd-progress-bar" style="width:0%"></div>
+          </div>
+          <div class="small muted" id="fd-status-msg" style="margin-top:6px;text-align:center"></div>
         </div>
       </div>
     `;
 
-    const rerollBtn = document.getElementById('gate-reroll-btn');
-    const step1Btn = document.getElementById('gate-step1-btn');
-    const titleEl = document.getElementById('gate-sponsor-title');
-    const metaEl = document.getElementById('gate-sponsor-meta');
-    const badgeEl = document.getElementById('gate-status-badge');
-    const timerMsg = document.getElementById('gate-timer-msg');
-    const downloadBtns = container.querySelectorAll('[data-gate-download]');
-
-    function setUnlockedUI() {
-      badgeEl.textContent = '✓ Terbuka (24 Jam)';
-      badgeEl.classList.add('unlocked');
-      step1Btn.textContent = '✓ Sponsor Terverifikasi — File Terbuka';
-      timerMsg.textContent = 'Terima kasih! Semua file di bawah sekarang bisa langsung didownload.';
-      downloadBtns.forEach((btn) => {
-        btn.classList.remove('btn-disabled');
-        btn.classList.add('btn-success');
-        btn.textContent = 'Download / Buka File →';
-      });
-    }
+    const rerollBtn = document.getElementById('fd-reroll-btn');
+    const unlockBtn = document.getElementById('fd-unlock-btn');
+    const titleEl = document.getElementById('fd-sponsor-title');
+    const metaEl = document.getElementById('fd-sponsor-meta');
+    const progressWrap = document.getElementById('fd-progress-wrap');
+    const progressBar = document.getElementById('fd-progress-bar');
+    const statusMsg = document.getElementById('fd-status-msg');
 
     if (rerollBtn) {
       rerollBtn.addEventListener('click', () => {
@@ -171,47 +143,51 @@
       });
     }
 
-    let countdownTimer = null;
+    let timer = null;
 
-    if (step1Btn) {
-      step1Btn.addEventListener('click', () => {
-        const targetUrl =
-          (currentSponsor && currentSponsor.url) || 'https://shopee.co.id/';
+    if (unlockBtn) {
+      unlockBtn.addEventListener('click', () => {
+        const targetUrl = (currentSponsor && currentSponsor.url) || 'https://shopee.co.id/';
         window.open(targetUrl, '_blank', 'noopener,noreferrer');
 
-        if (isUnlocked(packId)) {
-          setUnlockedUI();
-          return;
-        }
-
         const clickedAt = Date.now();
-        let remaining = 4;
-        if (countdownTimer) clearInterval(countdownTimer);
-        step1Btn.disabled = true;
-        timerMsg.textContent = `Membuka Shopee... verifikasi otomatis dalam ${remaining} detik`;
+        let step = 0;
+        const totalSteps = 4;
+
+        unlockBtn.disabled = true;
+        unlockBtn.textContent = 'Membuka Shopee...';
+        progressWrap.hidden = false;
+        progressBar.style.width = '18%';
+        statusMsg.textContent = 'Memverifikasi kunjungan (~4 detik)...';
 
         function completeUnlock() {
-          if (countdownTimer) clearInterval(countdownTimer);
-          step1Btn.disabled = false;
+          if (timer) clearInterval(timer);
+          document.removeEventListener('visibilitychange', onVisChange);
+          progressBar.style.width = '100%';
+          statusMsg.textContent = 'Terbuka! Selamat memakai.';
           markUnlocked(packId, targetUrl, src);
-          setUnlockedUI();
+          setTimeout(() => {
+            shell.classList.remove('is-locked');
+            overlay.hidden = true;
+          }, 220);
         }
 
         const onVisChange = () => {
           if (!document.hidden && Date.now() - clickedAt >= 2000) {
-            document.removeEventListener('visibilitychange', onVisChange);
             completeUnlock();
           }
         };
         document.addEventListener('visibilitychange', onVisChange);
 
-        countdownTimer = setInterval(() => {
-          remaining -= 1;
-          if (remaining <= 0) {
-            document.removeEventListener('visibilitychange', onVisChange);
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => {
+          step += 1;
+          const pct = Math.min(95, 18 + step * 20);
+          progressBar.style.width = `${pct}%`;
+          if (step >= totalSteps) {
             completeUnlock();
           } else {
-            timerMsg.textContent = `Membuka Shopee... verifikasi otomatis dalam ${remaining} detik`;
+            statusMsg.textContent = `Membuka akses dalam ${totalSteps - step} detik...`;
           }
         }, 1000);
       });
@@ -244,13 +220,13 @@
       if (input) input.value = '';
       if (statusEl) {
         statusEl.innerHTML =
-          '<div class="ok-box">Saran tersimpan! Kalau lagi buka dari Threads, boleh banget sekalian drop idenya di kolom komentar biar bisa langsung dibaca & dikerjain.</div>';
+          '<div class="ok-box">Saran tersimpan! Kalau lagi buka dari Threads, boleh banget sekalian drop idenya di kolom komentar biar cepat dibaca.</div>';
       }
     });
   }
 
   window.KitGratis = {
-    initSponsorGate,
+    initFrontDoorGate,
     initFeedbackForm,
     escapeHtml,
     getQueryParam,
